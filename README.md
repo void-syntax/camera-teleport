@@ -1,63 +1,120 @@
-# INSTANT TRANSMISSION
+<div align="center">
 
-Real-time computer vision & cinematic VFX application inspired by Goku's **Instant Transmission** (*Shunkan Idō*) from Dragon Ball Z. When you raise your index and middle fingers to your forehead for ~0.5 seconds, a 5-phase energy sequence disintegrates your silhouette into thousands of glowing cyan/blue particles, revealing the live, continuously updating room background behind you.
+# ⚡ INSTANT TRANSMISSION
 
-## Key Features
+**Real-Time Neural Teleportation VFX Engine for Windows**
 
-- **Low-Latency Webcam Pipeline**: Threaded DirectShow/MSMF capture with camera enumeration and hot-selection.
-- **Instant Transmission Gesture Recognition**:
-  - Powered by MediaPipe `HandLandmarker` (2-hand support) + `PoseLandmarker` (forehead localization).
-  - Requires index and middle fingers extended together, ring and pinky curled, and fingertips positioned near the forehead for 0.50s (with anti-flicker grace window and cooldown).
-- **Real-Time Human Segmentation**: MediaPipe `ImageSegmenter` (`selfie_segmenter.tflite`) with temporal EMA smoothing, morphological cleanup, and feathered alpha edges.
-- **Temporal & Hybrid Background Reconstruction**:
-  - Automatically accumulates clean empty-room background frames when no person is present.
-  - Continuously adapts unoccluded background regions so lighting, curtains, and room activity stay live (never a black screen or frozen frame).
-  - Uses downscaled OpenCV Telea inpainting (`cv2.inpaint`) as a fallback for any never-observed occluded regions, plus manual **Calibrate Clean Background** support.
-- **5-Phase Cinematic VFX Engine** (`dt`-driven):
-  1. **Phase 1 — Charging**: Electric blue fingertip glow, swirling ki particles, procedural lightning arcs, pulsing concentric energy rings, and localized air-distortion warp.
-  2. **Phase 2 — Activation**: Bright cyan-white forehead flash, expanding radial shockwave refraction, chromatic aberration, brief slow-motion time-echo, and body energy sweep.
-  3. **Phase 3 — Disappearance**: Silhouette dissolves into thousands of glowing cyan/blue/white particles with motion trails, additive bloom, and directional motion blur.
-  4. **Phase 4 — Empty Background**: Live updating room background with zero person silhouette.
-  5. **Phase 5 — Return**: Converging particle swarm, secondary energy flash, and smooth body re-materialization.
-- **Sci-Fi PySide6 Interface**: Dark futuristic HUD with live FPS, phase badge, gesture charge bar, segmentation & background status, intensity/speed sliders, manual Teleport/Return triggers, and Debug Mode.
+Inspired by Goku's *Instant Transmission* (*Shunkan Idō*) from Dragon Ball Z — raise two fingers to your forehead and vanish from your webcam feed in a 5-phase anime energy sequence, leaving behind only the live, continuously updating room background.
 
-## Project Structure
+[![Python 3.12](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-5.1-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks%201.3-0097A7?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
+[![PySide6](https://img.shields.io/badge/UI-PySide6%20Qt6-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
+[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00F0FF?style=for-the-badge)](LICENSE)
 
-```text
-teleport/
-├── main.py                        # Application entry point
-├── config.py                      # Configuration, palette, and model auto-downloader
-├── camera.py                      # Threaded webcam capture & device enumeration
-├── gesture_detection.py           # MediaPipe Hand + Pose gesture recognition
-├── segmentation.py                # MediaPipe ImageSegmenter + temporal smoothing
-├── background_reconstruction.py   # Temporal background model + OpenCV inpainting
-├── particles.py                   # Vectorized particle system with trails & bloom
-├── vfx_engine.py                  # 5-phase dt-driven cinematic VFX state machine
-├── interface.py                   # PySide6 dark sci-fi UI
-├── requirements.txt
-└── models/                        # MediaPipe .task / .tflite models (auto-downloaded if missing)
+[Download Standalone EXE (Releases)](https://github.com/void-syntax/camera-teleport/releases) • [Build Guide](BUILD.md) • [Architecture](#-architecture)
+
+</div>
+
+---
+
+## ✨ Highlights
+
+- **Zero-Dependency Standalone EXE** — Download `INSTANT_TRANSMISSION.exe` from [Releases](https://github.com/void-syntax/camera-teleport/releases) and run with a double-click on Windows 10/11 (no Python or libraries required).
+- **2-Finger Forehead Gesture Recognition** — Powered by MediaPipe `HandLandmarker` (both hands) + `PoseLandmarker` (forehead localization), with thumb/direction anti-false-positive filtering, landmark smoothing, and a `0.50s` hold lock.
+- **5-Phase Anime VFX Engine (`dt`-driven)** — Vectorized 4,200-particle system with motion trails, 1/4-res additive Gaussian bloom, anamorphic lens flares, procedural lightning arcs, radial shockwave refraction, chromatic aberration, and smoothstep silhouette dissolve.
+- **Live Temporal Background Reconstruction** — Never freezes the last frame and never shows a black screen. Continuously adapts unoccluded room pixels while preserving occluded background behind you, with OpenCV Telea inpainting fallback and border exposure matching.
+- **Sci-Fi VFX Control Deck** — Dark futuristic PySide6 interface with real-time FPS telemetry, gesture charge bar, segmentation & background status, intensity/speed sliders, Debug Mode, and hotkeys.
+
+---
+
+## 🎬 5-Phase Cinematic Sequence
+
+| Phase | Name | Visual Effects |
+| :--- | :--- | :--- |
+| **Phase 1** | **Charging** | Electric cyan fingertip glow, anamorphic flare, swirling ki sparks, crackling lightning arcs near the forehead, pulsing concentric rings, and localized air-distortion warp (`cv2.remap`). |
+| **Phase 2** | **Activation** | Cyan-white forehead flash, anime radial speed-lines, expanding shockwave refraction, RGB chromatic aberration, slow-motion time-echo, and a silhouette energy sweep. |
+| **Phase 3** | **Disappearance** | Smoothstep silhouette dissolve with white-hot/cyan energy rim, directional motion blur, and thousands of glowing particles bursting outward with motion trails. |
+| **Phase 4** | **Empty Background** | Real-time reconstructed room background continues updating live (lighting, curtains, background motion stay active). |
+| **Phase 5** | **Return** | Scattered particles swarm and converge back onto the silhouette, triggering a secondary arrival flash and smooth body re-materialization. |
+
+---
+
+## 🚀 Quick Start
+
+### Option A: Standalone Windows EXE (Recommended)
+
+1. Go to [**Releases**](https://github.com/void-syntax/camera-teleport/releases) and download **`INSTANT_TRANSMISSION.exe`**.
+2. Double-click `INSTANT_TRANSMISSION.exe` (Windows 10/11 64-bit).
+3. Click **START CAMERA**, step out of frame for 1–2 seconds (or click **CALIBRATE CLEAN BACKGROUND**), then raise your index + middle fingers to your forehead!
+
+### Option B: Run from Source
+
+```powershell
+git clone https://github.com/void-syntax/camera-teleport.git
+cd camera-teleport
+
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+python main.py
 ```
 
-## Installation & Running (Windows 10/11)
+### Option C: Build Standalone EXE Yourself
 
-1. Create and activate a Python 3.11+ virtual environment:
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
-2. Install dependencies:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-3. Run the application:
-   ```powershell
-   python main.py
-   ```
+```cmd
+build.bat
+```
 
-> **Note:** On first launch, if `models/` does not already contain `hand_landmarker.task`, `pose_landmarker_lite.task`, and `selfie_segmenter.tflite`, `config.py` will automatically download them from the official Google MediaPipe storage.
+Outputs `dist\INSTANT_TRANSMISSION.exe` (`--onefile --windowed`). See [BUILD.md](BUILD.md) for debug builds (`build.bat debug`) and log locations.
 
-## Usage Tips
+---
 
-- For the cleanest background removal, step out of the frame for 1–2 seconds after clicking **START CAMERA** (or click **CALIBRATE CLEAN BACKGROUND** while the room is empty) so the background model locks onto your room.
-- Hold your index + middle fingers together near your forehead for ~0.5 seconds to trigger Instant Transmission, or use **MANUAL TELEPORT** / **RETURN** in the sidebar.
-- Toggle **DEBUG MODE** to inspect hand landmarks, forehead target zone, and the live segmentation mask.
+## ⌨️ Controls & Hotkeys
+
+| Action | UI Control | Hotkey |
+| :--- | :--- | :--- |
+| Trigger Teleport / Return | `MANUAL TELEPORT` / `RETURN` | `Space` |
+| Toggle Landmarks & Mask Overlay | `DEBUG MODE` | `D` |
+| Snapshot Clean Room Background | `CALIBRATE CLEAN BACKGROUND` | `B` |
+
+---
+
+## 🧩 Architecture
+
+```text
+camera-teleport/
+├── main.py                        # Entry point, _MEIPASS startup checks, logging & crash dialog
+├── config.py                      # Configuration, sci-fi palette, AppData paths, model loader
+├── camera.py                      # Threaded low-latency DirectShow/MSMF webcam capture
+├── gesture_detection.py           # MediaPipe HandLandmarker + PoseLandmarker gesture engine
+├── segmentation.py                # MediaPipe ImageSegmenter with temporal EMA & soft alpha
+├── background_reconstruction.py   # Temporal background model, exposure match & Telea inpainting
+├── particles.py                   # Vectorized NumPy particle system with trails & bloom
+├── vfx_engine.py                  # 5-phase dt-driven cinematic VFX state machine
+├── interface.py                   # Dark futuristic PySide6 HUD & telemetry
+├── models/                        # Bundled MediaPipe .task / .tflite models
+├── INSTANT_TRANSMISSION.spec      # PyInstaller onefile spec (with unused Qt modules excluded)
+├── build.bat                      # Automated one-command Windows release/debug builder
+├── requirements.txt               # Runtime dependencies
+├── requirements-build.txt         # Build dependencies (PyInstaller)
+├── BUILD.md                       # Packaging & troubleshooting guide
+└── LICENSE                        # MIT License
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Computer Vision**: OpenCV `5.1`, MediaPipe Tasks `1.3` (`HandLandmarker`, `PoseLandmarker`, `ImageSegmenter`)
+- **VFX & Math**: NumPy `2.5` (vectorized particle trails, bloom, chromatic aberration, `cv2.remap` warps)
+- **Desktop UI**: PySide6 (Qt 6)
+- **Packaging**: PyInstaller (`--onefile --windowed`)
+
+---
+
+<div align="center">
+Made with ⚡ by <a href="https://github.com/void-syntax">Asim Mammadrzayev</a>
+</div>
