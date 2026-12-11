@@ -12,10 +12,10 @@ from typing import Optional
 import cv2
 import numpy as np
 
-from config import VFXConfig
-from gesture_detection import GestureResult
-from particles import ParticleSystem
-from segmentation import SegmentationResult
+from instant_transmission.config import VFXConfig
+from instant_transmission.core.gesture_detection import GestureResult
+from instant_transmission.core.segmentation import SegmentationResult
+from instant_transmission.vfx.particles import ParticleSystem
 
 
 class VFXPhase(str, Enum):
