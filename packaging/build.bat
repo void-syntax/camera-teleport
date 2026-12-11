@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 
-cd /d "%~dp0"
+cd /d "%~dp0\.."
 
 set "PYTHON_EXE=.venv\Scripts\python.exe"
 if not exist "%PYTHON_EXE%" (
@@ -26,14 +26,14 @@ if /I "%DEBUG_BUILD%"=="1" (
 )
 
 echo [BUILD] Verifying build dependencies...
-"%PYTHON_EXE%" -m pip install -r requirements-build.txt --quiet
+"%PYTHON_EXE%" -m pip install -r packaging\requirements-build.txt --quiet
 if errorlevel 1 (
     echo [ERROR] Failed to install build dependencies.
     exit /b 1
 )
 
 echo [BUILD] Running PyInstaller...
-"%PYTHON_EXE%" -m PyInstaller --clean --noconfirm INSTANT_TRANSMISSION.spec
+"%PYTHON_EXE%" -m PyInstaller --clean --noconfirm --workpath build --distpath dist packaging\INSTANT_TRANSMISSION.spec
 if errorlevel 1 (
     echo [ERROR] PyInstaller build failed.
     exit /b 1

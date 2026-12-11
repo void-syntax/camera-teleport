@@ -10,12 +10,16 @@ from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, co
 DEBUG_BUILD = os.environ.get("DEBUG_BUILD", "0") == "1"
 APP_EXE_NAME = "INSTANT_TRANSMISSION_DEBUG" if DEBUG_BUILD else "INSTANT_TRANSMISSION"
 
+ROOT_DIR = os.path.abspath(os.path.join(SPECPATH, ".."))
+SRC_DIR = os.path.join(ROOT_DIR, "src")
+MODELS_DIR = os.path.join(ROOT_DIR, "models")
+
 block_cipher = None
 
 datas = [
-    ("models/hand_landmarker.task", "models"),
-    ("models/pose_landmarker_lite.task", "models"),
-    ("models/selfie_segmenter.tflite", "models"),
+    (os.path.join(MODELS_DIR, "hand_landmarker.task"), "models"),
+    (os.path.join(MODELS_DIR, "pose_landmarker_lite.task"), "models"),
+    (os.path.join(MODELS_DIR, "selfie_segmenter.tflite"), "models"),
 ]
 datas += collect_data_files("mediapipe")
 
@@ -33,14 +37,19 @@ hiddenimports = [
     "PySide6.QtCore",
     "PySide6.QtGui",
     "PySide6.QtWidgets",
-    "config",
-    "camera",
-    "gesture_detection",
-    "segmentation",
-    "background_reconstruction",
-    "particles",
-    "vfx_engine",
-    "interface",
+    "instant_transmission",
+    "instant_transmission.config",
+    "instant_transmission.main",
+    "instant_transmission.core",
+    "instant_transmission.core.camera",
+    "instant_transmission.core.gesture_detection",
+    "instant_transmission.core.segmentation",
+    "instant_transmission.core.background_reconstruction",
+    "instant_transmission.vfx",
+    "instant_transmission.vfx.particles",
+    "instant_transmission.vfx.vfx_engine",
+    "instant_transmission.ui",
+    "instant_transmission.ui.interface",
 ]
 hiddenimports += collect_submodules("mediapipe.tasks")
 
@@ -87,8 +96,8 @@ excludes = [
 ]
 
 a = Analysis(
-    ["main.py"],
-    pathex=["."],
+    [os.path.join(ROOT_DIR, "run.py")],
+    pathex=[ROOT_DIR, SRC_DIR],
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
