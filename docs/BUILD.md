@@ -13,13 +13,13 @@ This guide explains how to package **INSTANT TRANSMISSION** into a single standa
 
 ## One-Command Release Build
 
-Run from the project root:
+Run from the repository root:
 
 ```cmd
-build.bat
+packaging\build.bat
 ```
 
-This cleans old `build/` artifacts, verifies `requirements-build.txt`, and builds:
+This cleans old `build/` artifacts, verifies `packaging\requirements-build.txt`, and builds:
 - `dist\INSTANT_TRANSMISSION.exe` (windowed `--onefile`, no console window).
 
 ## Debug Build (With Console)
@@ -27,7 +27,7 @@ This cleans old `build/` artifacts, verifies `requirements-build.txt`, and build
 To build a diagnostic executable with an attached console window:
 
 ```cmd
-build.bat debug
+packaging\build.bat debug
 ```
 
 This outputs:

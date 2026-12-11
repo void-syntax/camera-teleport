@@ -13,7 +13,7 @@ Inspired by Goku's *Instant Transmission* (*Shunkan Idō*) from Dragon Ball Z �
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00F0FF?style=for-the-badge)](LICENSE)
 
-[Download Standalone EXE (Releases)](https://github.com/void-syntax/camera-teleport/releases) • [Build Guide](BUILD.md) • [Architecture](#-architecture)
+[Download Standalone EXE (Releases)](https://github.com/void-syntax/camera-teleport/releases) • [Build Guide](docs/BUILD.md) • [Architecture](#-architecture)
 
 </div>
 
@@ -59,16 +59,16 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python main.py
+python run.py
 ```
 
 ### Option C: Build Standalone EXE Yourself
 
 ```cmd
-build.bat
+packaging\build.bat
 ```
 
-Outputs `dist\INSTANT_TRANSMISSION.exe` (`--onefile --windowed`). See [BUILD.md](BUILD.md) for debug builds (`build.bat debug`) and log locations.
+Outputs `dist\INSTANT_TRANSMISSION.exe` (`--onefile --windowed`). See [docs/BUILD.md](docs/BUILD.md) for debug builds (`packaging\build.bat debug`) and log locations.
 
 ---
 
@@ -86,22 +86,33 @@ Outputs `dist\INSTANT_TRANSMISSION.exe` (`--onefile --windowed`). See [BUILD.md]
 
 ```text
 camera-teleport/
-├── main.py                        # Entry point, _MEIPASS startup checks, logging & crash dialog
-├── config.py                      # Configuration, sci-fi palette, AppData paths, model loader
-├── camera.py                      # Threaded low-latency DirectShow/MSMF webcam capture
-├── gesture_detection.py           # MediaPipe HandLandmarker + PoseLandmarker gesture engine
-├── segmentation.py                # MediaPipe ImageSegmenter with temporal EMA & soft alpha
-├── background_reconstruction.py   # Temporal background model, exposure match & Telea inpainting
-├── particles.py                   # Vectorized NumPy particle system with trails & bloom
-├── vfx_engine.py                  # 5-phase dt-driven cinematic VFX state machine
-├── interface.py                   # Dark futuristic PySide6 HUD & telemetry
-├── models/                        # Bundled MediaPipe .task / .tflite models
-├── INSTANT_TRANSMISSION.spec      # PyInstaller onefile spec (with unused Qt modules excluded)
-├── build.bat                      # Automated one-command Windows release/debug builder
-├── requirements.txt               # Runtime dependencies
-├── requirements-build.txt         # Build dependencies (PyInstaller)
-├── BUILD.md                       # Packaging & troubleshooting guide
-└── LICENSE                        # MIT License
+├── run.py                                  # Convenience root launcher (`python run.py`)
+├── src/
+│   └── instant_transmission/
+│       ├── __init__.py
+│       ├── main.py                         # Entry point, _MEIPASS checks, logging & crash dialog
+│       ├── config.py                       # Configuration, sci-fi palette, AppData & model paths
+│       ├── core/
+│       │   ├── camera.py                   # Threaded DirectShow/MSMF webcam capture
+│       │   ├── gesture_detection.py        # MediaPipe Hand + Pose 2-finger gesture engine
+│       │   ├── segmentation.py             # MediaPipe ImageSegmenter + temporal EMA smoothing
+│       │   └── background_reconstruction.py# Temporal BG model, exposure match & Telea inpaint
+│       ├── vfx/
+│       │   ├── particles.py                # Vectorized NumPy particle system with trails & bloom
+│       │   └── vfx_engine.py               # 5-phase dt-driven cinematic VFX state machine
+│       └── ui/
+│           └── interface.py                # Dark futuristic PySide6 HUD & telemetry
+├── models/                                 # Bundled MediaPipe .task / .tflite models
+├── packaging/
+│   ├── INSTANT_TRANSMISSION.spec           # PyInstaller onefile spec
+│   ├── build.bat                           # Automated release/debug EXE builder
+│   └── requirements-build.txt              # Build dependencies (PyInstaller)
+├── docs/
+│   └── BUILD.md                            # Packaging & troubleshooting guide
+├── tests/
+│   └── test_pipeline.py                    # End-to-end pipeline & UI verification tests
+├── requirements.txt
+└── LICENSE
 ```
 
 ---
