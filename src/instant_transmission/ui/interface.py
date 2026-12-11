@@ -27,12 +27,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from background_reconstruction import BackgroundReconstructor
-from camera import CameraStream, enumerate_cameras
-from config import APP_NAME, APP_SUBTITLE, COLORS, CameraConfig
-from gesture_detection import GestureDetector, GestureResult
-from segmentation import HumanSegmenter, SegmentationResult
-from vfx_engine import VFXEngine, VFXPhase
+from instant_transmission.config import APP_NAME, APP_SUBTITLE, COLORS, CameraConfig
+from instant_transmission.core.background_reconstruction import BackgroundReconstructor
+from instant_transmission.core.camera import CameraStream, enumerate_cameras
+from instant_transmission.core.gesture_detection import GestureDetector, GestureResult
+from instant_transmission.core.segmentation import HumanSegmenter, SegmentationResult
+from instant_transmission.vfx.vfx_engine import VFXEngine, VFXPhase
 
 
 STYLESHEET = f"""
