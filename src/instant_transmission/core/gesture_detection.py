@@ -16,7 +16,7 @@ import mediapipe as mp
 from mediapipe.tasks.python import vision
 from mediapipe.tasks.python.core.base_options import BaseOptions
 
-from config import GestureConfig
+from instant_transmission.config import GestureConfig
 
 
 @dataclass

@@ -11,7 +11,7 @@ from typing import Optional
 import cv2
 import numpy as np
 
-from config import BackgroundConfig
+from instant_transmission.config import BackgroundConfig
 
 
 @dataclass

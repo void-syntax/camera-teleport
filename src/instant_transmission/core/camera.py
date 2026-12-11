@@ -12,7 +12,7 @@ from typing import Optional
 import cv2
 import numpy as np
 
-from config import CameraConfig
+from instant_transmission.config import CameraConfig
 
 
 def enumerate_cameras(max_index: int = 5) -> list[tuple[int, str]]:
