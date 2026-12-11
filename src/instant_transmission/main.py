@@ -11,8 +11,8 @@ import traceback
 
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from config import APP_NAME, LOG_FILE, ensure_models, setup_logging
-from interface import InstantTransmissionWindow
+from instant_transmission.config import APP_NAME, LOG_FILE, ensure_models, setup_logging
+from instant_transmission.ui.interface import InstantTransmissionWindow
 
 
 def main() -> int:

@@ -18,9 +18,9 @@ IS_FROZEN = getattr(sys, "frozen", False)
 RESOURCE_DIR = (
     Path(sys._MEIPASS)  # type: ignore[attr-defined]
     if IS_FROZEN and hasattr(sys, "_MEIPASS")
-    else Path(__file__).resolve().parent
+    else Path(__file__).resolve().parents[2]
 )
-APP_DIR = Path(sys.executable).resolve().parent if IS_FROZEN else Path(__file__).resolve().parent
+APP_DIR = Path(sys.executable).resolve().parent if IS_FROZEN else Path(__file__).resolve().parents[2]
 MODELS_DIR = RESOURCE_DIR / "models"
 
 # Store user settings, logs, and fallback downloads outside sys._MEIPASS
