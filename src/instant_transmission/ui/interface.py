@@ -361,7 +361,7 @@ class InstantTransmissionWindow(QMainWindow):
 
         self.lbl_seg_status = self._add_telemetry_row(tel_layout, "SEGMENTATION", "OFFLINE")
         self.lbl_bg_status = self._add_telemetry_row(tel_layout, "BACKGROUND", "UNINITIALIZED")
-        self.lbl_particles = self._add_telemetry_row(tel_layout, "PARTICLES", "0")
+        self.lbl_particles = self._add_telemetry_row(tel_layout, "WIND STREAKS", "0")
         sb_layout.addWidget(tel_card)
 
         # 4. VFX Parameters

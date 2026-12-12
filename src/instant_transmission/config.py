@@ -107,11 +107,9 @@ class BackgroundConfig:
 
 @dataclass
 class VFXConfig:
-    charging_duration: float = 0.85
-    activation_duration: float = 0.55
-    disappearance_duration: float = 1.15
-    return_duration: float = 1.10
-    max_particles: int = 4200
+    disappearance_duration: float = 0.24
+    return_duration: float = 0.22
+    max_streaks: int = 32
     default_intensity: float = 1.0
     default_speed: float = 1.0
 

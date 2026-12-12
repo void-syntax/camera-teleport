@@ -29,15 +29,13 @@ Inspired by Goku's *Instant Transmission* (*Shunkan Idō*) from Dragon Ball Z �
 
 ---
 
-## 🎬 5-Phase Cinematic Sequence
+## 🎬 Instant Transmission Animation (Dragon Ball Z Style)
 
-| Phase | Name | Visual Effects |
+| Phase | Name | Visual Behavior |
 | :--- | :--- | :--- |
-| **Phase 1** | **Charging** | Electric cyan fingertip glow, anamorphic flare, swirling ki sparks, crackling lightning arcs near the forehead, pulsing concentric rings, and localized air-distortion warp (`cv2.remap`). |
-| **Phase 2** | **Activation** | Cyan-white forehead flash, anime radial speed-lines, expanding shockwave refraction, RGB chromatic aberration, slow-motion time-echo, and a silhouette energy sweep. |
-| **Phase 3** | **Disappearance** | Smoothstep silhouette dissolve with white-hot/cyan energy rim, directional motion blur, and thousands of glowing particles bursting outward with motion trails. |
-| **Phase 4** | **Empty Background** | Real-time reconstructed room background continues updating live (lighting, curtains, background motion stay active). |
-| **Phase 5** | **Return** | Scattered particles swarm and converge back onto the silhouette, triggering a secondary arrival flash and smooth body re-materialization. |
+| **Teleport Out** | `DISAPPEARANCE` | Near-instantaneous (~0.07s) horizontal snap disappearance leaving only a few crisp, tapered wind/speed streaks in the displaced air. |
+| **Empty Room** | `EMPTY BACKGROUND` | Real-time reconstructed room background continues updating live (lighting, curtains, background motion stay active). |
+| **Teleport In** | `RETURN` | Minimalist wind/speed lines snap inward as the character cleanly reappears in ~0.07s. |
 
 ---
 

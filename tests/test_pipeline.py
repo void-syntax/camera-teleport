@@ -72,10 +72,11 @@ def test_full_pipeline() -> None:
         bg.update(room, np.zeros((h, w), dtype=np.uint8), 0.0)
     assert bg.get_status().has_clean_model
 
+    # 1) Test Teleport Out independently (IDLE -> DISAPPEARANCE -> EMPTY_BACKGROUND)
     vfx.trigger_teleport((480, 150))
-    phases_seen: set[VFXPhase] = set()
+    out_phases: set[VFXPhase] = set()
     ts = 1
-    for i in range(130):
+    for i in range(40):
         ts += 33
         small = cv2.resize(room, (640, 360), interpolation=cv2.INTER_AREA)
         mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
@@ -90,13 +91,39 @@ def test_full_pipeline() -> None:
         bg_out = bg.get_background(room, person_mask) if need_bg else room
         out = vfx.process(room, bg_out, s_res, g_res, 0.033)
         assert out.shape == (h, w, 3) and out.dtype == np.uint8
-        phases_seen.add(vfx.phase)
+        out_phases.add(vfx.phase)
         if vfx.phase == VFXPhase.EMPTY_BACKGROUND:
-            vfx.trigger_return()
-        if vfx.phase == VFXPhase.IDLE and i > 20:
             break
 
-    assert len(phases_seen) == 6, f"Expected all 6 phases, saw {phases_seen}"
+    assert out_phases == {VFXPhase.DISAPPEARANCE, VFXPhase.EMPTY_BACKGROUND}, (
+        f"Teleport Out failed: {out_phases}"
+    )
+
+    # 2) Test Teleport In independently (EMPTY_BACKGROUND -> RETURN -> IDLE)
+    vfx.trigger_return()
+    in_phases: set[VFXPhase] = set()
+    for i in range(40):
+        ts += 33
+        small = cv2.resize(room, (640, 360), interpolation=cv2.INTER_AREA)
+        mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
+        s_res = seg.segment(mp_img, ts, target_size=(w, h))
+        g_res = gd.detect(mp_img, ts, 0.033, target_size=(w, h))
+        need_bg = vfx.phase in (
+            VFXPhase.DISAPPEARANCE,
+            VFXPhase.EMPTY_BACKGROUND,
+            VFXPhase.RETURN,
+        )
+        bg.update(room, person_mask, 0.25, freeze_model=need_bg)
+        bg_out = bg.get_background(room, person_mask) if need_bg else room
+        out = vfx.process(room, bg_out, s_res, g_res, 0.033)
+        assert out.shape == (h, w, 3) and out.dtype == np.uint8
+        in_phases.add(vfx.phase)
+        if vfx.phase == VFXPhase.IDLE:
+            break
+
+    assert in_phases == {VFXPhase.RETURN, VFXPhase.IDLE}, (
+        f"Teleport In failed: {in_phases}"
+    )
     gd.close()
     seg.close()
 
